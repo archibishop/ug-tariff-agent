@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Source PDFs and parsed data stay out of Git
+data/*
+!data/.gitkeep
+
+# Editor
+.idea/
+.vscode/

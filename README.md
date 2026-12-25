@@ -2,7 +2,7 @@
 
 Takes a plain product description and returns the 8-digit East African tariff code, Uganda’s import duty and taxes, and the legal text behind them. When a deciding fact is missing it asks one question. When it cannot be sure, it refers the user to a licensed customs agent.
 
-This repository is at **T1**: project skeleton, lint, tests, and `GET /health`.
+This repository is at **T2**: Postgres, pgvector, and the planned tables.
 
 ## Branches
 
@@ -18,18 +18,43 @@ Work happens on a short-lived feature branch cut from `develop`.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+make install
+cp .env.example .env
 ```
+
+Postgres can come from Docker, or from a Postgres install already running on the machine. Local Postgres needs the `pgvector` extension available.
+
+### Local Postgres
+
+```bash
+make setup-local
+```
+
+This checks the server on port 5432, creates the `tariff` database if needed, enables `vector`, and applies migrations. Override the connection when your local user or password differs:
+
+```bash
+make setup-local LOCAL_DATABASE_URL=postgresql://USER:PASSWORD@127.0.0.1:5432/tariff LOCAL_ADMIN_URL=postgresql://USER:PASSWORD@127.0.0.1:5432/postgres
+```
+
+### Docker Postgres
+
+```bash
+make setup-docker
+```
+
+Docker publishes Postgres on host port **5433**, so it can run beside a local server on 5432.
 
 ## Commands
 
 ```bash
-ruff check src tests
-pytest
-uvicorn api.app:app --app-dir src --reload
+make lint
+make test-local    # or make test-docker
+make run-local     # or make run-docker
 ```
 
 Then open `http://127.0.0.1:8000/health`.
+
+`make help` lists the other targets. `make migrate`, `make test` and `make run` use `DATABASE_URL` from the environment or `.env`.
 
 ## Source of truth
 

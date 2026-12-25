@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: tariff
+      POSTGRES_PASSWORD: tariff
+      POSTGRES_DB: tariff
+    ports:
+      # Host port 5433 leaves 5432 free for a local Postgres install.
+      - "${DOCKER_DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tariff -d tariff"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

@@ -95,6 +95,24 @@ Rows are the truth for codes and rates. Chunks exist only to help find them.
 
 Keep source PDFs and full parsed copies out of Git. Store codes as text so leading zeros survive.
 
+### Tables
+
+| Table | Key fields |
+| --- | --- |
+| source_document | id, title, url, edition, published_on, sha256, fetched_at |
+| tariff_line | code, heading, parent_code, description, unit, base_rate_type, base_rate, specific_amount, specific_unit, edition, source_id, page |
+| legal_note | scope (rule, section, chapter, subheading), scope_id, text, edition, source_id, page |
+| rate_measure | code, country, product_wording, rate_type, rate, specific_amount, specific_unit, valid_from, valid_to, source_id, page, reviewed_by |
+| ruling | reference, issued_on, description, code, country, dataset_split, source_id |
+| chunk | id, kind, source_id, edition, doc_title, section, subsection, chapter, heading, code, chunk_index, parent_chunk_id, page, text, search_text, content_hash, chunker_version |
+| chunk_embedding | chunk_id, embedding_model, dimensions, embedding, created_at |
+| prompt_version | name, version, sha256, model, schema_name, created_at |
+| case_session | id, description (masked), facts, questions_asked, status, outcome, created_at |
+| trace_step | case_id, step, tool, input, output, model, prompt_version, tokens, cost, duration_ms, attempt, error |
+| eval_run | id, git_commit, config, dataset_version, metrics, created_at |
+
+`tariff_line.specific_amount` and `specific_unit` hold mixed duties such as “75% or USD 345/MT, whichever is higher”. Vectors live in `chunk_embedding`, so two embedding models can share the same chunks.
+
 Kenyan rulings are evidence of how Kenya classified a similar product. They do not bind URA.
 
 Do not use or paste WCO Explanatory Notes.

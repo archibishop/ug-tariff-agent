@@ -9,10 +9,11 @@
 ## Commands
 
 ```bash
-python -m pip install -e ".[dev]"
-ruff check src tests
-pytest
-uvicorn api.app:app --app-dir src --reload
+make install
+make setup-local    # or make setup-docker
+make lint
+make test-local     # or make test-docker
+make run-local      # or make run-docker
 ```
 
 Set `PYTHONDONTWRITEBYTECODE=1` when running tests.

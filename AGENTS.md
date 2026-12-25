@@ -10,6 +10,7 @@
 
 ```bash
 python -m pip install -e ".[dev]"
+python -m db.migrate
 ruff check src tests
 pytest
 uvicorn api.app:app --app-dir src --reload

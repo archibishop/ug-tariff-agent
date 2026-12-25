@@ -2,7 +2,7 @@
 
 Takes a plain product description and returns the 8-digit East African tariff code, Uganda’s import duty and taxes, and the legal text behind them. When a deciding fact is missing it asks one question. When it cannot be sure, it refers the user to a licensed customs agent.
 
-This repository is at **T1**: project skeleton, lint, tests, and `GET /health`.
+This repository is at **T2**: Postgres, pgvector, and the planned tables.
 
 ## Branches
 
@@ -22,6 +22,14 @@ python -m pip install -e ".[dev]"
 ```
 
 ## Commands
+
+Start Postgres with pgvector, then migrate:
+
+```bash
+docker compose up -d db
+export DATABASE_URL=postgresql://tariff:tariff@127.0.0.1:5432/tariff
+python -m db.migrate
+```
 
 ```bash
 ruff check src tests
